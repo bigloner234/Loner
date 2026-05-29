@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harps Market • Borrow & Lend</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+        
+        :root {
+            --primary: #FF6B6B;
+            --accent: #4ECDC4;
+            --dark: #2C3E50;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(255,107,107,0.9), rgba(78,205,196,0.85)), 
+                        url('https://picsum.photos/id/1015/2000/1200') center/cover;
+        }
+        
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #FF6B6B;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .tag {
+            background: linear-gradient(90deg, #FF6B6B, #FF8E8E);
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 font-sans">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-pink-500 to-teal-400 rounded-2xl flex items-center justify-center text-white font-bold text-2xl">H</div>
+                <div>
+                    <span class="text-2xl font-bold tracking-tight text-zinc-900">Harps</span>
+                    <span class="text-2xl font-bold tracking-tight text-teal-500">Market</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#" onclick="navigateTo('home')" class="nav-link text-zinc-700 hover:text-zinc-900">Home</a>
+                <a href="#" onclick="navigateTo('browse')" class="nav-link text-zinc-700 hover:text-zinc-900">Browse</a>
+                <a href="#" onclick="showLendModal()" class="nav-link text-zinc-700 hover:text-zinc-900">Lend Item</a>
+                <a href="#" onclick="navigateTo('contact')" class="nav-link text-zinc-700 hover:text-zinc-900">Contact</a>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <button onclick="toggleCart()" class="relative p-3 hover:bg-zinc-100 rounded-2xl transition">
+                    <i class="fa-solid fa-bag-shopping text-xl"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full">0</span>
+                </button>
+                
+                <button onclick="showLoginModal()" 
+                        class="px-6 py-3 bg-zinc-900 hover:bg-black text-white rounded-3xl text-sm font-semibold transition flex items-center gap-2">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Login</span>
+                </button>
+                
+                <button onclick="toggleMobileMenu()" class="md:hidden p-3">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero-bg min-h-screen flex items-center text-white">
+        <div class="max-w-7xl mx-auto px-6 py-24">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-6 py-2 rounded-3xl text-sm mb-6">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    Harps Tech School Marketplace
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold leading-tight mb-6">
+                    Borrow. Lend.<br> 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-teal-200">Build Community.</span>
+                </h1>
+                
+                <p class="text-xl text-white/80 mb-10">
+                    A modern marketplace for students at Harps Tech School. 
+                    Share clothes, accessories, and more with your classmates.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="navigateTo('browse')" 
+                            class="px-10 py-5 bg-white text-zinc-900 rounded-3xl font-semibold text-lg hover:scale-105 transition flex items-center gap-3">
+                        Browse Items
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    
+                    <button onclick="showLendModal()" 
+                            class="px-10 py-5 border-2 border-white hover:bg-white/10 rounded-3xl font-semibold text-lg transition">
+                        Lend Something
+                    </button>
+                </div>
+                
+                <div class="mt-12 flex items-center gap-8 text-sm">
+                    <div>
+                        <div class="text-3xl font-semibold">248</div>
+                        <div class="text-white/70">Active Items</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-semibold">87</div>
+                        <div class="text-white/70">Students Lending</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-4xl font-bold text-zinc-900">Featured This Week</h2>
+                    <p class="text-zinc-600 mt-2">Trending clothes among Harps students</p>
+                </div>
+                <a onclick="navigateTo('browse')" class="text-teal-600 font-medium flex items-center gap-2 cursor-pointer hover:text-teal-700">
+                    See all 
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div id="featured-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="py-20 bg-zinc-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">Shop by Category</h2>
+            <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
+                <div onclick="filterCategory('tops')" class="bg-white p-8 rounded-3xl text-center cursor-pointer hover:shadow-xl transition">
+                    <i class="fa-solid fa-shirt text-4xl text-pink-500 mb-4"></i>
+                    <p class="font-semibold">Tops</p>
+                </div>
+                <div onclick="filterCategory('bottoms')" class="bg-white p-8 rounded-3xl text-center cursor-pointer hover:shadow-xl transition">
+                    <i class="fa-solid fa-socks text-4xl text-amber-500 mb-4"></i>
+                    <p class="font-semibold">Bottoms</p>
+                </div>
+                <div onclick="filterCategory('shoes')" class="bg-white p-8 rounded-3xl text-center cursor-pointer hover:shadow-xl transition">
+                    <i class="fa-solid fa-shoe-prints text-4xl text-teal-500 mb-4"></i>
+                    <p class="font-semibold">Shoes</p>
+                </div>
+                <div onclick="filterCategory('accessories')" class="bg-white p-8 rounded-3xl text-center cursor-pointer hover:shadow-xl transition">
+                    <i class="fa-solid fa-gem text-4xl text-purple-500 mb-4"></i>
+                    <p class="font-semibold">Accessories</p>
+                </div>
+                <div onclick="filterCategory('outerwear')" class="bg-white p-8 rounded-3xl text-center cursor-pointer hover:shadow-xl transition">
+                    <i class="fa-solid fa-jacket text-4xl text-blue-500 mb-4"></i>
+                    <p class="font-semibold">Jackets</p>
+                </div>
+                <div onclick="filterCategory('all')" class="bg-gradient-to-br from-pink-500 to-teal-400 text-white p-8 rounded-3xl text-center cursor-pointer hover:shadow-xl transition">
+                    <i class="fa-solid fa-layer-group text-4xl mb-4"></i>
+                    <p class="font-semibold">All Items</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-4">How Harps Market Works</h2>
+            <p class="max-w-md mx-auto text-zinc-600 mb-16">Simple. Student-friendly. Community-driven.</p>
+            
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="bg-zinc-50 rounded-3xl p-10">
+                    <div class="w-16 h-16 bg-teal-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl">📸</span>
+                    </div>
+                    <h3 class="font-semibold text-xl mb-2">1. Post an Item</h3>
+                    <p class="text-zinc-600">Upload what you want to lend with photos and availability dates.</p>
+                </div>
+                <div class="bg-zinc-50 rounded-3xl p-10">
+                    <div class="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl">🔄</span>
+                    </div>
+                    <h3 class="font-semibold text-xl mb-2">2. Borrow & Lend</h3>
+                    <p class="text-zinc-600">Connect with fellow students and arrange pickup within campus.</p>
+                </div>
+                <div class="bg-zinc-50 rounded-3xl p-10">
+                    <div class="w-16 h-16 bg-amber-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl">⭐</span>
+                    </div>
+                    <h3 class="font-semibold text-xl mb-2">3. Build Trust</h3>
+                    <p class="text-zinc-600">Rate each other after transactions to create a trusted community.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / CONTACT TEASER -->
+    <footer class="bg-zinc-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-12">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-pink-500 to-teal-400 rounded-2xl flex items-center justify-center text-white font-bold text-3xl">H</div>
+                        <span class="text-3xl font-bold">Harps Market</span>
+                    </div>
+                    <p class="text-zinc-400 max-w-xs">
+                        Connecting Harps Tech School students through sharing and sustainability.
+                    </p>
+                    <div class="mt-8 flex gap-6">
+                        <i class="fa-brands fa-instagram text-2xl cursor-pointer hover:text-teal-400"></i>
+                        <i class="fa-brands fa-whatsapp text-2xl cursor-pointer hover:text-teal-400"></i>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-3">
+                    <h4 class="font-semibold mb-6 text-teal-400">Quick Links</h4>
+                    <div class="space-y-3 text-zinc-400">
+                        <p onclick="navigateTo('browse')" class="cursor-pointer hover:text-white">Browse Items</p>
+                        <p onclick="showLendModal()" class="cursor-pointer hover:text-white">Lend an Item</p>
+                        <p onclick="showLoginModal()" class="cursor-pointer hover:text-white">My Account</p>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-4">
+                    <h4 class="font-semibold mb-6 text-teal-400">Contact Us</h4>
+                    <div class="flex items-center gap-4 text-zinc-400">
+                        <i class="fa-solid fa-phone text-2xl"></i>
+                        <div>
+                            <p class="font-mono text-lg">09037472550</p>
+                            <p class="text-sm">Call or WhatsApp</p>
+                        </div>
+                    </div>
+                    <button onclick="navigateTo('contact')" 
+                            class="mt-8 w-full bg-white text-zinc-900 py-4 rounded-3xl font-semibold">
+                        Send Message
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mt-16 pt-8 border-t border-zinc-800 text-center text-zinc-500 text-sm">
+                © 2026 Harps Tech School Marketplace • Made with ❤️ for the community
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGIN MODAL -->
+    <div id="login-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100]">
+        <div class="bg-white rounded-3xl max-w-md w-full mx-4 overflow-hidden">
+            <div class="px-8 py-10">
+                <h2 class="text-3xl font-bold text-center mb-8">Welcome Back</h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email or Matric Number</label>
+                        <input id="login-email" type="text" value="kimberly@harps.edu.ng" 
+                               class="w-full px-6 py-4 border border-zinc-200 rounded-2xl focus:outline-none focus:border-teal-400">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Password</label>
+                        <input id="login-pass" type="password" value="harps123" 
+                               class="w-full px-6 py-4 border border-zinc-200 rounded-2xl focus:outline-none focus:border-teal-400">
+                    </div>
+                </div>
+                
+                <button onclick="login()" 
+                        class="mt-8 w-full py-5 bg-gradient-to-r from-pink-500 to-teal-400 text-white rounded-3xl font-semibold text-lg">
+                    Login
+                </button>
+                
+                <div class="text-center mt-6 text-sm text-zinc-500">
+                    Don't have an account? 
+                    <span onclick="fakeSignup()" class="text-teal-500 cursor-pointer">Sign up free</span>
+                </div>
+            </div>
+            
+            <div onclick="hideLoginModal()" class="text-center py-6 border-t text-zinc-400 cursor-pointer hover:text-zinc-600">
+                Cancel
+            </div>
+        </div>
+    </div>
+
+    <!-- LEND ITEM MODAL -->
+    <div id="lend-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100]">
+        <div class="bg-white rounded-3xl max-w-lg w-full mx-4">
+            <div class="p-8">
+                <h3 class="text-2xl font-bold mb-6">Lend an Item</h3>
+                
+                <div class="space-y-5">
+                    <input id="lend-name" placeholder="Item name (e.g. Red Nike Hoodie)" class="w-full px-6 py-4 border rounded-2xl">
+                    <textarea id="lend-desc" placeholder="Description and condition" rows="3" class="w-full px-6 py-4 border rounded-2xl"></textarea>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <input id="lend-price" type="text" placeholder="Daily rate (₦)" class="w-full px-6 py-4 border rounded-2xl">
+                        <select id="lend-category" class="w-full px-6 py-4 border rounded-2xl">
+                            <option value="">Category</option>
+                            <option>Tops</option>
+                            <option>Bottoms</option>
+                            <option>Shoes</option>
+                            <option>Accessories</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="flex gap-4 mt-10">
+                    <button onclick="hideLendModal()" 
+                            class="flex-1 py-5 border border-zinc-300 rounded-3xl font-medium">Cancel</button>
+                    <button onclick="submitLend()" 
+                            class="flex-1 py-5 bg-gradient-to-r from-pink-500 to-teal-400 text-white rounded-3xl font-semibold">Post Item</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script already included
+        
+        let cartCount = 0;
+        
+        const sampleProducts = [
+            {
+                id: 1,
+                name: "Oversized Black Hoodie",
+                price: "₦800/day",
+                image: "https://picsum.photos/id/1015/400/400",
+                category: "tops",
+                lender: "Chioma A."
+            },
+            {
+                id: 2,
+                name: "Lightwash Denim Jeans",
+                price: "₦600/day",
+                image: "https://picsum.photos/id/201/400/400",
+                category: "bottoms",
+                lender: "David O."
+            },
+            {
+                id: 3,
+                name: "White Air Force 1",
+                price: "₦1200/day",
+                image: "https://picsum.photos/id/106/400/400",
+                category: "shoes",
+                lender: "Tolu B."
+            },
+            {
+                id: 4,
+                name: "Gold Hoop Earrings",
+                price: "₦400/day",
+                image: "https://picsum.photos/id/133/400/400",
+                category: "accessories",
+                lender: "Aisha K."
+            },
+            {
+                id: 5,
+                name: "Cropped Graphic Tee",
+                price: "₦500/day",
+                image: "https://picsum.photos/id/180/400/400",
+                category: "tops",
+                lender: "Emmanuel P."
+            },
+            {
+                id: 6,
+                name: "Beige Trench Coat",
+                price: "₦1500/day",
+                image: "https://picsum.photos/id/201/400/400",
+                category: "outerwear",
+                lender: "Sophia N."
+            },
+            {
+                id: 7,
+                name: "High-Waist Cargo Pants",
+                price: "₦700/day",
+                image: "https://picsum.photos/id/251/400/400",
+                category: "bottoms",
+                lender: "Michael E."
+            },
+            {
+                id: 8,
+                name: "Silver Chain Necklace",
+                price: "₦350/day",
+                image: "https://picsum.photos/id/133/400/400",
+                category: "accessories",
+                lender: "Fatima L."
+            }
+        ];
+        
+        function populateFeatured() {
+            const container = document.getElementById('featured-grid');
+            container.innerHTML = '';
+            
+            sampleProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = `product-card bg-white border border-zinc-100 rounded-3xl overflow-hidden cursor-pointer`;
+                card.innerHTML = `
+                    <img src="${product.image}" class="w-full h-56 object-cover" alt="${product.name}">
+                    <div class="p-5">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-semibold text-lg">${product.name}</h4>
+                                <p class="text-sm text-zinc-500">${product.lender}</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="tag text-white text-xs px-3 py-1 rounded-3xl">${product.price}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 flex gap-3">
+                            <button onclick="borrowItem(${product.id}); event.stopImmediatePropagation()" 
+                                    class="flex-1 bg-zinc-900 text-white py-3.5 rounded-2xl text-sm font-medium hover:bg-black transition">
+                                Borrow
+                            </button>
+                            <button onclick="addToCart(${product.id}); event.stopImmediatePropagation()" 
+                                    class="flex-1 border border-zinc-300 py-3.5 rounded-2xl text-sm font-medium hover:bg-zinc-50 transition">
+                                Save
+                            </button>
+                        </div>
+                    </div>
+                `;
+                card.onclick = () => viewProduct(product);
+                container.appendChild(card);
+            });
+        }
+        
+        function viewProduct(product) {
+            alert(`Viewing details for: ${product.name}\n\nLender: ${product.lender}\nRate: ${product.price}\n\nYou can message the lender directly.`);
+        }
+        
+        function borrowItem(id) {
+            if (confirm("Request to borrow this item?")) {
+                alert("✅ Borrow request sent! The owner will contact you shortly.");
+                addToCart(id);
+            }
+        }
+        
+        function addToCart(id) {
+            cartCount++;
+            document.getElementById('cart-count').textContent = cartCount;
+            // Simple toast
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-8 left-1/2 -translate-x-1/2 bg-zinc-800 text-white px-6 py-4 rounded-3xl shadow-2xl z-[200]";
+            toast.textContent = "Added to wishlist!";
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 1800);
+        }
+        
+        function toggleCart() {
+            alert("🛍️ Your wishlist has " + cartCount + " items.\n\nIn full version this would show saved items.");
+        }
+        
+        function showLoginModal() {
+            document.getElementById('login-modal').classList.remove('hidden');
+            document.getElementById('login-modal').classList.add('flex');
+        }
+        
+        function hideLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+            document.getElementById('login-modal').classList.remove('flex');
+        }
+        
+        function login() {
+            const email = document.getElementById('login-email').value;
+            alert(`✅ Welcome back, ${email.split('@')[0]}!\n\nYou are now logged in.`);
+            hideLoginModal();
+        }
+        
+        function fakeSignup() {
+            hideLoginModal();
+            setTimeout(() => {
+                alert("🎉 Account created successfully!\n\nWelcome to Harps Market!");
+            }, 600);
+        }
+        
+        function showLendModal() {
+            document.getElementById('lend-modal').classList.remove('hidden');
+            document.getElementById('lend-modal').classList.add('flex');
+        }
+        
+        function hideLendModal() {
+            document.getElementById('lend-modal').classList.add('hidden');
+            document.getElementById('lend-modal').classList.remove('flex');
+        }
+        
+        function submitLend() {
+            const name = document.getElementById('lend-name').value || "New Item";
+            hideLendModal();
+            setTimeout(() => {
+                alert(`✅ "${name}" has been posted successfully!\n\nStudents can now request to borrow it.`);
+            }, 500);
+        }
+        
+        function navigateTo(section) {
+            if (section === 'contact') {
+                window.scrollTo({ top: document.body.scrollHeight - 800, behavior: 'smooth' });
+                alert("📞 Contact: 09037472550\n\nOr send us a message via WhatsApp!");
+            } else if (section === 'browse') {
+                window.scrollTo({ top: 900, behavior: 'smooth' });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+        
+        function filterCategory(cat) {
+            alert(`Showing ${cat === 'all' ? 'all' : cat} items. (Demo filtered view)`);
+            window.scrollTo({ top: 800, behavior: 'smooth' });
+        }
+        
+        function toggleMobileMenu() {
+            alert("📱 Mobile menu would appear here in full implementation.");
+        }
+        
+        // Initialize
+        window.onload = function() {
+            populateFeatured();
+            
+            // Keyboard support
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape") {
+                    hideLoginModal();
+                    hideLendModal();
+                }
+            });
+            
+            console.log("%c✅ Harps Market loaded successfully!", "color: #4ECDC4; font-size: 14px;");
+        };
+    </script>
+</body>
+</html>
